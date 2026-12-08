@@ -13,7 +13,7 @@ class ProductClientController extends Controller
 
     public function __construct()
     {
-        $this->baseUrl = env('API_BASE_URL', 'http://rekweb_251011700517.test/api');
+        $this->baseUrl = config('api.base_url');
     }
 
     // Semua request ke API lewat sini, otomatis bawa Bearer Token

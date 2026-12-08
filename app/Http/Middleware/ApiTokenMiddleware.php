@@ -10,7 +10,7 @@ class ApiTokenMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $validToken = env('API_TOKEN');
+        $validToken = config('api.token');
 
         $incoming = $request->bearerToken();
 

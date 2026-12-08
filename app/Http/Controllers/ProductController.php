@@ -20,9 +20,9 @@ class ProductController extends Controller
         Log::info('Proses dimulai');
         Log::debug('Data user:', ['search' => $search]);
 
-        $response = Http::withToken(env('API_TOKEN'))
+        $response = Http::withToken(config('api.token'))
             ->acceptJson()
-            ->get(env('API_BASE_URL') . '/products');
+            ->get(config('api.base_url') . '/products');
 
         if ($response->failed()) {
             Log::warning('Percobaan login banyak', ['status' => $response->status()]);
